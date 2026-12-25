@@ -49,6 +49,11 @@ p {
   margin: 0;
 }
 
+/* 作者样式里的 display 会盖过 hidden 属性，这里统一兜底 */
+[hidden] {
+  display: none !important;
+}
+
 button {
   font: inherit;
   color: inherit;
