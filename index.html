@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04060f" />
+    <title>圣诞星光树 · 把回忆，藏进一树星光</title>
+    <meta name="description" content="把回忆，藏进一树星光。点一下圣诞树上的 ＋，把你的照片挂上去，让它和所有人的星光一起亮着。送给所有人的圣诞礼物。" />
+
+    <!-- 分享卡片 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="圣诞星光树 · 把回忆，藏进一树星光" />
+    <meta property="og:description" content="点一下圣诞树上的 ＋，把你的照片挂上去。送给所有人的圣诞礼物。" />
+    <meta property="og:image" content="./og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="圣诞星光树 · 把回忆，藏进一树星光" />
+    <meta name="twitter:description" content="点一下圣诞树上的 ＋，把你的照片挂上去。送给所有人的圣诞礼物。" />
+    <meta name="twitter:image" content="./og-cover.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body data-page="index" class="page-index">
+    <canvas id="scene" class="scene-canvas" role="img" aria-label="星空下一棵挂着照片的圣诞树"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="圣诞星光树 · 封面">
+        <svg viewBox="0 0 24 24" class="brand-star" aria-hidden="true">
+          <path d="M12 1.8l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 16.3l-5.9 3.6 1.6-6.7L2.5 8.7l6.8-.6z" fill="currentColor" />
+        </svg>
+        <span class="brand-name">圣诞星光树</span>
+      </a>
+      <nav class="mainnav" aria-label="页面导航">
+        <a href="./index.html" data-nav="index">封面</a>
+        <a href="./tree.html" data-nav="tree">圣诞树</a>
+        <a href="./wall.html" data-nav="wall">照片墙</a>
+        <a href="./bless.html" data-nav="bless">祝福墙</a>
+      </nav>
+      <div class="top-actions">
+        <button id="music-btn" class="icon-btn" type="button" aria-label="背景音乐开关" title="背景音乐">
+          <svg class="ico ico-music-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" />
+          </svg>
+          <svg class="ico ico-music-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" opacity=".55" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" opacity=".55" />
+            <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="vault-btn" class="icon-btn star-btn" type="button" aria-label="输入口令，管理我的照片" title="输入口令 · 我的照片">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.4l2.5 5.9 6.3.5-4.8 4.2 1.5 6.2L12 15.9l-5.5 3.3 1.5-6.2L3.2 8.8l6.3-.5z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero-page">
+      <div class="hero-inner">
+        <p class="kicker">
+          <span class="kicker-line"></span>
+          <span>MERRY CHRISTMAS · 2026</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="line">把回忆，</span>
+          <span class="line">藏进一树星光。</span>
+        </h1>
+        <p class="hero-sub">送给所有人的圣诞礼物</p>
+        <p class="hero-desc">
+          每张照片，都是一颗会发光的星。<br />
+          点一下树上的 <span class="inline-star">＋</span>，把你的这一刻挂上来，<br class="br-wide" />
+          让它和所有人的星光，一起亮着。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./tree.html?upload=1">
+            <span class="btn-spark">✦</span>
+            <span>点亮我的照片</span>
+          </a>
+          <a class="btn btn-ghost" href="./wall.html">
+            <span>看看大家的星光</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- 封面也能滑动：手指上滑 / 滚轮向下 → 余下的照片星星逐个亮起 -->
+    <div id="hero-hint" class="hero-hint" aria-hidden="true">
+      <span>向下滑动 · 点亮整棵星光树</span>
+      <span class="scroll-chevron"></span>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="/src/pages/index.js"></script>
+  </body>
+</html>

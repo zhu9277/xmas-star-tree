@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04060f" />
+    <title>照片墙 · 圣诞星光树</title>
+    <meta name="description" content="每一张，都是一颗被记住的星。这里挂着大家公开在圣诞星光树上的照片，点一张看大图。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body data-page="wall" class="page-sub">
+    <canvas id="sky" class="sky-canvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="圣诞星光树 · 封面">
+        <svg viewBox="0 0 24 24" class="brand-star" aria-hidden="true">
+          <path d="M12 1.8l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 16.3l-5.9 3.6 1.6-6.7L2.5 8.7l6.8-.6z" fill="currentColor" />
+        </svg>
+        <span class="brand-name">圣诞星光树</span>
+      </a>
+      <nav class="mainnav" aria-label="页面导航">
+        <a href="./index.html" data-nav="index">封面</a>
+        <a href="./tree.html" data-nav="tree">圣诞树</a>
+        <a href="./wall.html" data-nav="wall">照片墙</a>
+        <a href="./bless.html" data-nav="bless">祝福墙</a>
+      </nav>
+      <div class="top-actions">
+        <button id="music-btn" class="icon-btn" type="button" aria-label="背景音乐开关" title="背景音乐">
+          <svg class="ico ico-music-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" />
+          </svg>
+          <svg class="ico ico-music-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" opacity=".55" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" opacity=".55" />
+            <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="vault-btn" class="icon-btn star-btn" type="button" aria-label="输入口令，管理我的照片" title="输入口令 · 我的照片">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.4l2.5 5.9 6.3.5-4.8 4.2 1.5 6.2L12 15.9l-5.5 3.3 1.5-6.2L3.2 8.8l6.3-.5z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="sub-page">
+      <section class="page-head">
+        <p class="kicker"><span class="kicker-line"></span><span>PHOTO WALL</span></p>
+        <h1 class="page-title">每一张，都是一颗被记住的星</h1>
+        <p class="page-sub">
+          这里挂着大家公开在树上的照片，点一张看大图。<span id="wall-count" class="wall-count"></span>
+        </p>
+        <div class="page-head-actions">
+          <a class="btn btn-primary btn-sm" href="./tree.html?upload=1"><span class="btn-spark">✦</span><span>我也要挂一张</span></a>
+          <a class="btn btn-ghost btn-sm" href="./tree.html"><span>回到圣诞树</span><span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <div id="wall-grid" class="wall-grid" aria-live="polite"></div>
+      <div id="wall-empty" class="wall-empty" hidden>
+        <p>树上还没有公开的照片</p>
+        <a class="btn btn-primary btn-sm" href="./tree.html?upload=1">去点亮第一颗 ✦</a>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="/src/pages/wall.js"></script>
+  </body>
+</html>

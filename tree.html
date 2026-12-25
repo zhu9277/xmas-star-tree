@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04060f" />
+    <title>圣诞树 · 圣诞星光树</title>
+    <meta name="description" content="向下滑动，让四散的星尘聚成一棵圣诞树。点树上的发光 ＋ 挂上你的照片，或点照片看大图。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body data-page="tree" class="page-tree">
+    <canvas id="scene" class="scene-canvas" role="img" aria-label="星空下一棵由星尘聚成的圣诞树"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="圣诞星光树 · 封面">
+        <svg viewBox="0 0 24 24" class="brand-star" aria-hidden="true">
+          <path d="M12 1.8l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 16.3l-5.9 3.6 1.6-6.7L2.5 8.7l6.8-.6z" fill="currentColor" />
+        </svg>
+        <span class="brand-name">圣诞星光树</span>
+      </a>
+      <nav class="mainnav" aria-label="页面导航">
+        <a href="./index.html" data-nav="index">封面</a>
+        <a href="./tree.html" data-nav="tree">圣诞树</a>
+        <a href="./wall.html" data-nav="wall">照片墙</a>
+        <a href="./bless.html" data-nav="bless">祝福墙</a>
+      </nav>
+      <div class="top-actions">
+        <button id="music-btn" class="icon-btn" type="button" aria-label="背景音乐开关" title="背景音乐">
+          <svg class="ico ico-music-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" />
+          </svg>
+          <svg class="ico ico-music-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+            <circle cx="6.5" cy="18" r="2.6" fill="currentColor" opacity=".55" />
+            <circle cx="16.5" cy="16" r="2.6" fill="currentColor" opacity=".55" />
+            <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="vault-btn" class="icon-btn star-btn" type="button" aria-label="输入口令，管理我的照片" title="输入口令 · 我的照片">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.4l2.5 5.9 6.3.5-4.8 4.2 1.5 6.2L12 15.9l-5.5 3.3 1.5-6.2L3.2 8.8l6.3-.5z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 滚动驱动：撑出 2.25 屏的滚动行程，画布固定在后面 -->
+    <main class="tree-page">
+      <div class="tree-scroll" aria-hidden="true"></div>
+    </main>
+
+    <div id="tree-intro" class="tree-intro">
+      <span class="tree-intro-text">向下滑动，让星尘聚成一棵圣诞树</span>
+      <span class="scroll-chevron" aria-hidden="true"></span>
+    </div>
+
+    <div id="tree-caption" class="tree-caption">
+      <p class="tree-caption-main">
+        <span class="cap-star">✦</span>
+        点树上的发光 <span class="cap-plus">＋</span> 挂上你的照片
+        <span class="cap-dot">·</span>
+        点照片可以看大图
+      </p>
+      <p class="tree-caption-sub">点右上角 ✦ 输入口令，可以管理你传过的全部照片</p>
+    </div>
+
+    <!-- 上传照片的发光 ＋ 球（跟随圣诞树） -->
+    <button id="upload-fab" class="upload-fab" type="button" aria-label="上传照片，点亮圣诞树" hidden>
+      <span class="upload-fab-ring"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      <span class="upload-fab-label">点亮我的照片</span>
+    </button>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="/src/pages/tree.js"></script>
+  </body>
+</html>
