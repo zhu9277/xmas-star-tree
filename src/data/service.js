@@ -14,6 +14,7 @@ import { uid, bytesToSize } from '../core/utils.js';
 import { seedDemoIfNeeded } from './demoSeed.js';
 
 let adapter = null;
+let initPromise = null;
 const decryptedCache = new Map(); // photoId -> objectURL
 
 export class AppError extends Error {
@@ -39,7 +40,18 @@ export function friendlyError(e) {
 
 export const getAdapter = () => adapter;
 
-export async function initData() {
+/** 初始化数据层（只初始化一次；失败后可重试） */
+export function initData() {
+  if (!initPromise) {
+    initPromise = boot().catch((e) => {
+      initPromise = null;
+      throw e;
+    });
+  }
+  return initPromise;
+}
+
+async function boot() {
   if (isCloudMode()) {
     const m = await import('./cloudAdapter.js');
     adapter = m.createAdapter();
@@ -48,12 +60,31 @@ export async function initData() {
     adapter = m.createAdapter();
   }
   store.set({ mode: adapter.mode });
-  await adapter.init();
-  if (adapter.mode === 'local') {
-    await seedDemoIfNeeded(adapter, store.state.uploaderId);
+  try {
+    await adapter.init();
+    if (adapter.mode === 'local') {
+      await seedDemoIfNeeded(adapter, store.state.uploaderId);
+    }
+    await refreshPhotos();
+    store.set({ ready: true });
+  } catch (e) {
+    // 首屏失败也标记 ready，避免徽标/按钮一直卡在未就绪；具体操作会各自重试并报错
+    store.set({ ready: true });
+    throw e;
   }
-  await refreshPhotos();
-  store.set({ ready: true });
+}
+
+/** 任何业务操作前先确保数据层已就绪（防止首屏还没初始化完就点口令 / 上传） */
+async function ensureAdapter() {
+  if (!adapter) {
+    try {
+      await initData();
+    } catch {
+      /* 下面统一报错 */
+    }
+  }
+  if (!adapter) throw new AppError('数据还没准备好，稍等一秒再试一下');
+  return adapter;
 }
 
 function normalizeRow(r) {
@@ -78,6 +109,7 @@ function normalizeRow(r) {
 }
 
 export async function refreshPhotos() {
+  await ensureAdapter();
   const st = store.state;
   let rows = [];
   try {
@@ -133,6 +165,7 @@ async function ensureVault(passcode) {
  *  - 返回 { status: 'not_found', verifier } 表示这个口令既不是管理员、也没传过私密照
  */
 export async function unlock(passcode) {
+  await ensureAdapter();
   const pc = normalizePasscode(passcode);
   if (!pc) throw new AppError('请输入口令');
   const verifier = await computeVerifier(pc);
@@ -146,6 +179,7 @@ export async function unlock(passcode) {
 
 /** 把一个从没用过的新口令认领为自己的口令（建立 vault） */
 export async function claimPasscode(passcode) {
+  await ensureAdapter();
   const { verifier, key, salt } = await ensureVault(passcode);
   const admin = await adapter.isAdmin(verifier);
   store.set({ verifier, vaultSalt: salt, key, unlocked: true, admin });
@@ -182,6 +216,7 @@ export async function decryptPhoto(photo) {
 // ---------- 上传 ----------
 
 export async function uploadPhoto({ file, nickname = '', blessing = '', isPublic = true, passcode = '', onProgress }) {
+  await ensureAdapter();
   const st = store.state;
   if (!file) throw new AppError('先选一张照片吧');
   if (file.size > CFG.maxRawFileMB * 1024 * 1024) {
@@ -280,6 +315,7 @@ export async function uploadPhoto({ file, nickname = '', blessing = '', isPublic
 // ---------- 删除 ----------
 
 export async function deletePhoto(photo) {
+  await ensureAdapter();
   const st = store.state;
   let auth = null;
   if (st.admin) auth = { verifier: st.verifier };
@@ -299,6 +335,7 @@ export async function deletePhoto(photo) {
 // ---------- 公开 / 私密切换 ----------
 
 export async function setVisibility(photo, target, passcode = '') {
+  await ensureAdapter();
   const st = store.state;
   const already = (target === 'public') === photo.isPublic;
   if (already) return;
